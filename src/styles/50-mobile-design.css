@@ -838,6 +838,16 @@ h2.section-title + p {
 }
 
 @media (max-width: 360px) {
+  .set-checklist-row:has(.failure-set-label) .guided-set-reps-field {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .guided-set-reps-field + .set-checklist-status {
+    grid-column: 3;
+  }
+
   .guided-set-reps-field .input-suffix {
     display: none;
   }

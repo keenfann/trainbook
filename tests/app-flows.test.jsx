@@ -321,7 +321,14 @@ describe('App UI flows', () => {
     expect(await screen.findByRole('button', { name: 'Finish workout' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Skip exercise' })).not.toBeInTheDocument();
     const repsSelect = await screen.findByRole('combobox', { name: /Set 1 reps for Back Squat/i });
+    const setRow = within(screen.getByRole('button', { name: 'Toggle set 1 for Back Squat' }));
     expect(repsSelect).toHaveValue(configuredReps === 0 ? '' : '5');
+    if (configuredReps === 0) {
+      expect(within(repsSelect).getByRole('option', { name: 'Optional', selected: true })).toBeInTheDocument();
+      expect(setRow.queryByText(/^reps$/)).not.toBeInTheDocument();
+    } else {
+      expect(setRow.getByText(/^reps$/)).toBeInTheDocument();
+    }
     expect(
       await screen.findByRole('button', { name: /Increase next target weight for Back Squat/i })
     ).toBeInTheDocument();
@@ -331,6 +338,7 @@ describe('App UI flows', () => {
     if (action === 'select') {
       await user.selectOptions(repsSelect, '7');
       expect(repsSelect).toHaveValue('7');
+      expect(setRow.getByText(/^reps$/)).toBeInTheDocument();
     } else if (action === 'toggle') {
       await user.click(screen.getByRole('button', { name: 'Toggle set 1 for Back Squat' }));
     } else {

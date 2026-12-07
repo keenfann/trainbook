@@ -2829,6 +2829,7 @@ function WorkoutPage() {
                               row.setIndex,
                               targetReps
                             );
+                            const hasRepCount = selectedSetReps > 0;
                             const summary = set
                               ? (
                                 set.reps === 0
@@ -2875,8 +2876,8 @@ function WorkoutPage() {
                                 {showSetRepsSelector && (isFailureSet || Number.isInteger(selectedSetReps)) ? (
                                   <div className="input-suffix-wrap guided-set-reps-field">
                                     <select
-                                      className="input-suffix-select guided-set-reps-select"
-                                      value={selectedSetReps === null || selectedSetReps === 0 ? '' : String(selectedSetReps)}
+                                      className={`guided-set-reps-select${hasRepCount ? ' input-suffix-select' : ''}`}
+                                      value={hasRepCount ? String(selectedSetReps) : ''}
                                       onChange={(event) =>
                                         handleSetRepsChange(
                                           sessionExerciseKey,
@@ -2894,7 +2895,7 @@ function WorkoutPage() {
                                         </option>
                                       ))}
                                     </select>
-                                    <span className="input-suffix" aria-hidden="true">reps</span>
+                                    {hasRepCount ? <span className="input-suffix" aria-hidden="true">reps</span> : null}
                                   </div>
                                 ) : (
                                   <span className="guided-set-summary">{rowMetaText}</span>
